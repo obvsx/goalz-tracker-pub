@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Edit</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <header id="app-bar" class="app-bar" data-page="edit" data-title="Edit values"></header>
+  <div class="wrap wrap-wide">
+    <div class="scores-header">
+      <div class="controls">
+        <select id="product" class="num"></select>
+        <span id="cpo" class="score-label"></span>
+        <span class="controls-right">
+          <button id="year-dec" class="num">&lt;</button>
+          <span id="year" class="num"></span>
+          <button id="year-inc" class="num">&gt;</button>
+          <span id="quarters"></span>
+        </span>
+      </div>
+      <hr class="masthead-rule" />
+      <div class="scores">
+        <span class="score-label edit-hint">Editing mode · hover any value to change it</span>
+        <div id="validator" class="validator"></div>
+      </div>
+      <hr class="masthead-rule" />
+    </div>
+    <div class="edit-scroll">
+    <table class="metrics editing">
+      <thead>
+        <tr>
+          <th class="left goal-col">Goal</th>
+          <th>Weight</th><th class="left">Metric</th><th class="left">Methodology</th><th>Target</th><th>Result</th>
+          <th>Attain</th><th class="year-col">Year</th><th class="benchmark-col">Benchmark</th><th class="sem-col" title="Include in semáforo">Sem</th><th class="sem-col" title="Has sub-metrics">Sub</th><th class="sem-col" title="Inverted scale — attainment = plan ÷ fact">Inv</th><th class="clamp-col" title="Attainment is capped here. Default 1.50.">Cap</th><th class="clamp-col" title="Below this, attainment counts as 0. Default 0 — no cut-off.">Min</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <div class="edit-tools">
+      <button id="save-all" class="tool-btn tool-btn-primary">Save</button>
+      <span id="save-status" class="score-label"></span>
+      <button id="add-goal" class="tool-btn">+ Add goal</button>
+    </div>
+  </div>
+  <script src="/static/format.js?v=63"></script>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script src="/static/attainment.js?v=63"></script>
+  <script src="/static/editing.js?v=63"></script>
+</body>
+</html>

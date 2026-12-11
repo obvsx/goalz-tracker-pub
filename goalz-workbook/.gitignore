@@ -1,0 +1,8 @@
+dist/
+work/
+trial/
+*.draft.csv
+examples/*.html
+examples/sources/
+__pycache__/
+runs/

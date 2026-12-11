@@ -1,0 +1,41 @@
+#!/bin/sh
+# ./goalz serve [--port N] [--no-browser] [--reset]
+#   Installs the web app on first run (backend/.venv), starts a private PostgreSQL
+#   unless DATABASE_URL is set, loads the demo data and opens the browser.
+set -e
+here="$(cd "$(dirname "$0")" && pwd)"
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  serve) ;;
+  *)
+    echo "usage: ./goalz serve [--port N] [--no-browser] [--reset]"
+    echo "  runs the web app at http://127.0.0.1:8000 with demo data"
+    echo "  (the Excel kit needs no install: see goalz-workbook/README.md)"
+    [ "$cmd" = help ] || [ "$cmd" = -h ] || [ "$cmd" = --help ] && exit 0
+    exit 2 ;;
+esac
+
+cd "$here/backend"
+if [ ! -x .venv/bin/python ]; then
+  echo "goalz: installing the app into backend/.venv (first run only)"
+  if command -v uv >/dev/null 2>&1; then
+    uv venv --quiet --python 3.12 .venv
+    uv pip install --quiet --python .venv/bin/python -e .
+  else
+    py=""
+    for c in python3.13 python3.12 python3; do
+      if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+        py="$c"; break
+      fi
+    done
+    if [ -z "$py" ]; then
+      echo "goalz: the app needs Python 3.12 or newer (or uv: https://docs.astral.sh/uv/)" >&2
+      exit 1
+    fi
+    "$py" -m venv .venv
+    .venv/bin/python -m pip install --quiet -e .
+  fi
+fi
+exec .venv/bin/python serve.py "$@"

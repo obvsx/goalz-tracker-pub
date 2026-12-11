@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Status</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <header id="app-bar" class="app-bar" data-page="portfolio" data-title=""></header>
+  <div class="wrap">
+    <div class="controls">
+      <span class="score-label">Process status</span>
+      <span class="controls-right">
+        <button id="q-dec" class="num">&lt;</button>
+        <span id="period" class="num"></span>
+        <button id="q-inc" class="num">&gt;</button>
+      </span>
+    </div>
+    <hr class="masthead-rule" />
+    <table class="status-table">
+      <thead>
+        <tr>
+          <th class="left">Product</th>
+          <th class="left">CPO</th>
+          <th class="left" id="h-results">Quarter results</th>
+          <th class="left" id="h-goals">Next-year goals</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="status-legend" id="status-legend"></p>
+  </div>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script>
+    let period = null; // {year, quarter, goals_year}
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // ✓ ◐ ✗ ○ plus a word: the light never rests on colour alone.
+    const cell = (s) => {
+      const st = s.state || { green: "ok", red: "partial", grey: "none" }[s.light] || "none";
+      return `<td class="left"><span class="light light-${st}" aria-hidden="true">${STATE_MARK[st]}</span>` +
+        `<span class="sr-only">${STATE_WORD[st]}: </span>` +
+        `<span class="status-note">${esc(s.note)}</span></td>`;
+    };
+
+    // The quarter picked with the arrows is kept across a refresh (one key per page).
+    const ui = GoalzShell.ui("status");
+    const saved = ui.get("period", null);
+    if (saved && saved.year && saved.quarter) period = { year: saved.year, quarter: saved.quarter };
+    GoalzShell.keepScroll("status");
+    // The legend uses the shared marks and words (shell.js), as the kit's pages do.
+    document.getElementById("status-legend").innerHTML = ["ok", "partial", "missing", "none"]
+      .map((st) => `<span class="light">${STATE_MARK[st]}</span> ${STATE_WORD[st]}`).join(" · ");
+
+    async function load() {
+      // goals_year is left to the server: this year's goals until next year's exist.
+      const qs = period ? `?year=${period.year}&quarter=${period.quarter}` : "";
+      const data = await fetch(GOALZ_BASE + "/api/status" + qs).then((r) => r.json());
+      period = { year: data.year, quarter: data.quarter, goals_year: data.goals_year };
+      document.getElementById("period").textContent = `Q${data.quarter} ${data.year}`;
+      // Light names say which period they judge: "Q3 results", "2026 goals".
+      document.getElementById("h-results").textContent =
+        `${data.results_label || `Q${data.quarter} results`} ${data.year}`;
+      document.getElementById("h-goals").textContent = data.goals_label || `${data.goals_year} goals`;
+      document.getElementById("rows").innerHTML = data.products.map((p) => `
+        <tr>
+          <td class="left"><a href="${productUrl(p.id, period.year, { period: period.quarter })}" data-pid="${p.id}">${esc(p.name)}</a></td>
+          <td class="left status-cpo">${esc(p.cpo_name)}</td>
+          ${cell(p.results)}${cell(p.goals)}
+        </tr>`).join("");
+    }
+
+    // Shifting the quarter; the server picks the goals year that goes with it.
+    function shift(d) {
+      let { year, quarter } = period;
+      quarter += d;
+      if (quarter < 1) { quarter = 4; year -= 1; }
+      if (quarter > 4) { quarter = 1; year += 1; }
+      period = { year, quarter };
+      ui.set("period", period);
+      load();
+    }
+    document.getElementById("q-dec").onclick = () => shift(-1);
+    document.getElementById("q-inc").onclick = () => shift(1);
+
+    // Product name opens its dashboard on the quarter shown here.
+    document.getElementById("rows").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-pid]");
+      if (!a) return;
+      goalzState.save({ productId: Number(a.dataset.pid), year: period.year, quarter: period.quarter });
+    });
+
+    load();
+  </script>
+</body>
+</html>

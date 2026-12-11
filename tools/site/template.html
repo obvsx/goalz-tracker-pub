@@ -1,0 +1,305 @@
+<meta charset="utf-8">
+<!-- No doctype: the first line must be the charset meta (works from disk); the page is styled to be robust in quirks mode. -->
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goalz-tracker: цели и результаты продуктов по квартальным файлам</title>
+<meta name="description" content="Goalz-tracker turns each product team's goal and result spreadsheets into one checked goal workbook per product and year, with portfolio pages and a web app. An agent skill plus stdlib Python scripts; MIT.">
+<meta property="og:title" content="Goalz-tracker: product goals and results from team spreadsheets">
+<meta property="og:description" content="An agent skill and scripts that collect every version of a team's goals and quarterly results into one checked workbook, with pages, a web app and a live demo.">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --paper: oklch(99.2% 0.002 258);
+  --sheet: oklch(99.8% 0.001 258);
+  --ink: oklch(24% 0.012 258);
+  --muted: oklch(48% 0.010 258);
+  --faint: oklch(62% 0.008 258);
+  --rule: oklch(90% 0.004 258);
+  --rule-strong: oklch(82% 0.006 258);
+  --tint: oklch(96.5% 0.012 252);
+  --accent: oklch(50% 0.16 252);
+  --accent-ink: oklch(99% 0.002 258);
+  --code-bg: oklch(97.4% 0.003 258);
+  --green: oklch(55% 0.14 150);
+  --red: oklch(54% 0.19 27);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: var(--accent); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; gap: 20px; align-items: center; height: 52px; }
+header.top strong { font-weight: 650; letter-spacing: .01em; margin-right: auto; }
+header.top nav { display: flex; gap: 18px; font-size: 14px; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover { color: var(--ink); }
+h1, h2, h3 { line-height: 1.2; font-weight: 650; text-wrap: balance; }
+h1 { font-size: clamp(30px, 4.2vw, 42px); margin: 0 0 20px; letter-spacing: -.01em; }
+h2 { font-size: 26px; margin: 0 0 18px; }
+h3 { font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 12px; max-width: 66ch; }
+section { padding: 56px 0; border-top: 1px solid var(--rule); }
+.hero { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; padding: 56px 0 64px; align-items: start; }
+.lede { font-size: 18px; }
+.note { color: var(--muted); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;
+  border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.plain { color: var(--accent); background: transparent; }
+
+/* hero: the team's file / the product page */
+.doc { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 4px; min-width: 0; }
+.doc .bar { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+  padding: 10px 16px; border-bottom: 1px solid var(--rule); }
+.doc .stage { display: grid; transition: background-color .25s cubic-bezier(.22,1,.36,1); }
+.doc .stage[data-view="a"] { background: var(--tint); }
+.doc .layer { grid-area: 1 / 1; min-width: 0; padding: 14px 16px; transition: opacity .25s cubic-bezier(.22,1,.36,1); }
+.doc .stage[data-view="b"] .layer.a, .doc .stage[data-view="a"] .layer.b { opacity: 0; visibility: hidden; }
+.doc .layer img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.doc .switch { display: flex; padding: 10px 16px; border-top: 1px solid var(--rule); }
+.doc .switch button { font: inherit; font-size: 14px; padding: 6px 16px; border: 1px solid var(--accent);
+  background: transparent; color: var(--accent); cursor: pointer; }
+.doc .switch button:first-child { border-radius: 6px 0 0 6px; }
+.doc .switch button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.doc .switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.src { font: 13px/1.4 var(--mono); width: 100%; }
+.src td, .src th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.src th { font-family: var(--sans); font-size: 12px; }
+.src td.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* lists and facts */
+.facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.facts li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.facts li b { display: block; font-weight: 600; }
+.facts li span { color: var(--muted); }
+.plainlist { margin: 0; padding-left: 20px; }
+.plainlist li { margin: 0 0 8px; max-width: 72ch; }
+
+/* steps */
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 0 16px; padding: 24px 0;
+  border-bottom: 1px solid var(--rule); }
+.steps > li::before { content: counter(step); width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent);
+  color: var(--accent); display: grid; place-items: center; font-weight: 650; }
+.steps > li > div { min-width: 0; }
+pre { margin: 10px 0; padding: 12px 14px; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px;
+  font: 14px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); padding: 1px 4px; border-radius: 3px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; font-size: inherit; line-height: inherit; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: 14px; color: var(--muted); }
+figure { margin: 14px 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.placeholder { border: 1px dashed var(--muted); border-radius: 4px; padding: 40px 16px; text-align: center; color: var(--muted); }
+.tabs-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.marks { font-family: var(--mono); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+/* connection */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 24px; }
+.cols > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 14px; }
+.cols .dl { display: inline-block; margin-top: 6px; font-weight: 600; }
+.size { color: var(--muted); font-weight: 400; font-size: 14px; }
+.after-cols { margin-top: 32px; }
+footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero, .two, .facts, .tabs-shots { grid-template-columns: 1fr; gap: 32px; }
+  .cols { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  header.top nav { display: none; }
+  section { padding: 40px 0; }
+  .hero { padding: 32px 0 40px; }
+  .steps > li { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <strong>Goalz-tracker</strong>
+  <nav><a href="#job">Задача</a><a href="#how">Как работает</a><a href="#pages">Страницы</a><a href="#limits">Ограничения</a><a href="#connect">Подключение</a><a href="#en" lang="en">English</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Цели и результаты продуктов: из файлов команд в одну проверенную оценку</h1>
+    <p class="lede">Каждый продукт присылает цели в своём Excel, потом новые версии, потом результаты за квартал. Goalz-tracker собирает всё это в одну книгу целей на продукт и год: агент переносит строки по навыку, скрипты сверяют каждое значение со строкой исходного файла и считают оценку квартала.</p>
+    <p>На выходе страницы портфеля и продукта: результаты, цели с изменениями между версиями и чек-лист готовности. Они открываются с диска, сервер не нужен.</p>
+    <p class="note">Скрипты работают на вашем компьютере, на Python без установки пакетов, и в сеть не ходят. Исходные файлы читает ваш агент в вашей среде.</p>
+    <div class="actions">
+      <a class="btn primary" href="examples/index.html">Открыть пример ↗</a>
+      <a class="btn plain" href="demo/">Веб-приложение: живое демо ↗</a>
+      <a class="btn plain" href="#connect">Подключить к агенту ↓</a>
+      {{GITHUB}}
+    </div>
+  </div>
+  <div class="doc" aria-label="Файл команды и страница продукта">
+    <div class="bar"><span id="view-file" data-b="{{SOURCE_NAME}}" data-a="{{PAGE_NAME}}">{{SOURCE_NAME}}</span><span id="view-label">файл от команды</span></div>
+    <div class="stage" id="stage" data-view="b">
+      <div class="layer b">
+{{SOURCE_TABLE}}
+      </div>
+      <div class="layer a">
+{{HERO_SHOT}}
+      </div>
+    </div>
+    <div class="switch" role="group" aria-label="Что показать">
+      <button type="button" id="view-b" aria-pressed="true">Файл</button><button type="button" id="view-a" aria-pressed="false">Страница</button>
+    </div>
+  </div>
+</div>
+
+<section id="job">
+  <h2>Какую работу снимает</h2>
+  <ul class="facts">
+    <li><b>Все версии целей в одном месте</b><span>P1, P2, P3: каждая присланная версия хранится целиком. Видно, что поменялось: цель разделили, перенесли в другой блок, снизили, с причиной или без.</span></li>
+    <li><b>Каждое число со ссылкой на источник</b><span>Для каждого значения записаны файл и строка, откуда оно взято. Проверка находит числа, которых нет в источнике, и спорные записи вроде «1,234».</span></li>
+    <li><b>Оценка квартала по правилам продукта</b><span>Взвешенный результат и semaforo (по ключевым результатам и по целям). Потолки, пороги и согласованные исключения хранятся в книге и применяются одинаково на страницах и в приложении.</span></li>
+    <li><b>Результаты считаются по подписанной версии</b><span>Пока версия целей не подписана, результаты помечены как предварительные. Прошлые кварталы считаются по той версии, которая для них действовала.</span></li>
+    <li><b>Готовность по всему портфелю</b><span>Подписаны ли цели, пришли ли результаты, в срок ли, сколько из них внесено. Портфель показывает пробелы по всем продуктам сразу.</span></li>
+    <li><b>Правка в Excel без потерь</b><span>Книгу можно открыть и поправить вручную. Новая версия файла никогда не затирает старую, исходники копируются в папку <code>sources/</code>.</span></li>
+  </ul>
+</section>
+
+<section id="how">
+  <h2>Как работает</h2>
+  <ol class="steps">
+    <li><div>
+      <h3>Пришёл файл: агенту хватает одной фразы</h3>
+      <p>Навык ведёт агента по шагам. Он читает файл, сопоставляет строки с целями прошлой версии и записывает новую версию в книгу.</p>
+<pre><code>Следуй навыку goalz-workbook.
+Книга: workbooks/{{DEMO_PRODUCT}}_2026.xlsx. Файл: inbox/{{SOURCE_NAME}}</code></pre>
+      <p class="note">Под капотом: <code>goalz.py start &lt;книга&gt; &lt;файл&gt; --plan</code>, затем <code>goalz.py next</code> до конца шагов. Для результатов то же с <code>--facts</code>.</p>
+    </div></li>
+    <li><div>
+      <h3>Проверка: скрипты, а не модель</h3>
+      <p>Каждое записанное значение сверяется со строкой исходного файла, веса должны давать 100 %, единицы и направление цели («больше — лучше» или «меньше — лучше») должны быть заданы. Неуверенные сопоставления агент помечает, их видно на странице изменений.</p>
+    </div></li>
+    <li><div>
+      <h3>Страницы: портфель и продукт</h3>
+      <p>После каждого шага страницы пересобираются. Их можно переслать файлом или положить в общую папку.</p>
+      <p><a href="examples/index.html">Открыть пример портфеля из трёх вымышленных продуктов ↗</a></p>
+    </div></li>
+    <li><div>
+      <h3>Если нужен общий доступ: веб-приложение</h3>
+      <p>Подписанная версия выгружается командой <code>goalz.py export</code> или книга целей загружается целиком на странице Data → Import. Приложение показывает те же числа, что и страницы: правила оценки приходят вместе с книгой. Черновик загружается только с явной отметкой.</p>
+    </div></li>
+  </ol>
+</section>
+
+<section id="pages">
+  <h2>Что видно на страницах</h2>
+  <div class="tabs-shots">
+{{PAGE_SHOTS}}
+  </div>
+  <p class="note" style="margin-top:20px">Метки оценки: <span class="marks">★ ● ◆ ■</span> (от 115 %, 98–115 %, 85–98 %, до 85 %). Цвет всегда идёт вместе со знаком и числом. Интерфейс страниц на английском.</p>
+</section>
+
+<section id="features">
+  <h2>Возможности</h2>
+  <ul class="plainlist">
+    <li>Книга целей в обычном Excel: версии целей, файлы результатов, замечания к версиям, этапы согласования, правила оценки.</li>
+    <li>Сравнение любых двух версий целей: что добавили, убрали, разделили, перенесли, на сколько изменили цель.</li>
+    <li>Этапы согласования: <code>goalz.py stage &lt;книга&gt; P2 signed --date 2026-03-15</code>; возврат на доработку снимает подпись.</li>
+    <li>Повторно присланный тот же файл не создаёт новую версию; файл с тем же именем и новым содержимым сохраняется отдельно.</li>
+    <li>Несколько файлов результатов за квартал объединяются по строкам: новый файл с одной поправкой не стирает остальные значения.</li>
+    <li>Для агентов: навык для Claude Code, Codex, Cursor и агентов, читающих AGENTS.md.</li>
+    <li>Веб-приложение: портфель, продукт по кварталам, правка результатов, загрузка книги целей и выгрузка года в Excel (лист портфеля и лист на каждый продукт).</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2>Ограничения</h2>
+  <ul class="plainlist">
+    <li>Разбирает исходные файлы агент: качество сопоставления строк зависит от модели. Скрипты проверяют числа и источник, но не смысл формулировок.</li>
+    <li>Читает .xlsx, .csv и текст; PDF только если на машине есть pypdf, pdfplumber или pdftotext (покажет <code>python3 probe.py</code>).</li>
+    <li>Ячейки с формулами, сохранённые без вычисленного значения, читаются как пустые. Перед разбором откройте и сохраните файл в Excel.</li>
+    <li>Страницы статические: после правки книги их нужно пересобрать (<code>goalz.py refresh</code>).</li>
+    <li>Веб-приложению нужны Python 3.12 и программы PostgreSQL; сервер базы <code>./goalz serve</code> запускает сам. Входа по паролю нет: запускайте приложение у себя, не в открытой сети.</li>
+  </ul>
+</section>
+
+<section id="connect">
+  <h2>Подключение к вашему агенту</h2>
+  <p>Навык рассчитан на работу внутри контура: агент запускает скрипты в папке с книгами, данные остаются на машине пользователя.</p>
+  <div class="cols">
+    <div>
+      <h3>Навык</h3>
+      <p>Claude Code, Codex, Cursor и агенты, читающие AGENTS.md. Только Python 3.9 или новее, без pip и интернета.</p>
+<pre><code>unzip goalz-skill.zip
+cp -r goalz-workbook ~/.claude/skills/
+python3 ~/.claude/skills/goalz-workbook/selftest.py
+# Codex: строка в AGENTS.md, см. README</code></pre>
+      <a class="dl" href="downloads/goalz-skill.zip">goalz-skill.zip</a> <span class="size">{{SIZE_skill}}</span>
+    </div>
+    <div>
+      <h3>Пример без агента</h3>
+      <p>Три вымышленных продукта: книги целей, исходный файл команды и готовые страницы. Можно собрать заново одной командой.</p>
+<pre><code>python3 goalz-workbook/goalz.py demo ~/goalz-demo
+open ~/goalz-demo/index.html</code></pre>
+      <a class="dl" href="downloads/goalz-demo.zip">goalz-demo.zip</a> <span class="size">{{SIZE_demo}}</span>
+    </div>
+    <div>
+      <h3>Веб-приложение</h3>
+      <p>Для общего доступа к оценкам: портфель, продукт по кварталам, правка результатов, загрузка книги целей.</p>
+<pre><code>unzip goalz-app.zip &amp;&amp; cd goalz-app
+./goalz serve   # своя база в backend/.pgdata,
+                # 15 вымышленных продуктов, браузер</code></pre>
+      <a class="dl" href="downloads/goalz-app.zip">goalz-app.zip</a> <span class="size">{{SIZE_app}}</span>
+    </div>
+  </div>
+  <div class="after-cols">
+    <p>Первый запуск на новой машине: <code>python3 selftest.py</code> должен закончиться строкой SELFTEST PASSED.</p>
+  </div>
+</section>
+
+<section id="en" lang="en">
+  <h2>In English</h2>
+  <p>Every product team sends its goals in its own Excel file, then new versions, then quarterly results. Goalz-tracker collects all of it into one goal workbook per product and year. An AI agent moves the rows over following the skill; plain Python scripts (3.9+, no packages, no network) check every value against the source row and score the quarter by the product's own rules.</p>
+  <p>The output is static portfolio and product pages: results, goals with the changes between versions, and a readiness checklist. They open from disk. The optional web app (FastAPI + PostgreSQL) shows the same scores for everyone, lets you edit results, import a workbook and export the year to Excel; <a href="demo/">try the live demo</a>, each visitor gets a private copy of the fictional data.</p>
+  <p>Get started: <a href="downloads/goalz-skill.zip">the skill</a> (Claude Code, Codex, Cursor, AGENTS.md agents), <a href="downloads/goalz-demo.zip">a demo folder</a>, or <a href="downloads/goalz-app.zip">the web app</a> (<code>./goalz serve</code>). The page UI is in English; this landing page and the example data are in Russian. MIT license.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Goalz-tracker. Все продукты, цели и числа в примерах вымышлены. Примеры и снимки экрана получены запуском инструмента при сборке страницы.</div></footer>
+
+<script>
+(function () {
+  var KEY = 'goalz-landing';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var stage = document.getElementById('stage');
+  var label = document.getElementById('view-label');
+  function apply(v) {
+    stage.setAttribute('data-view', v);
+    label.textContent = v === 'a' ? 'страница продукта' : 'файл от команды';
+    var f = document.getElementById('view-file');
+    f.textContent = f.getAttribute('data-' + v);
+    document.getElementById('view-b').setAttribute('aria-pressed', String(v === 'b'));
+    document.getElementById('view-a').setAttribute('aria-pressed', String(v === 'a'));
+  }
+  apply(state.view === 'a' ? 'a' : 'b');
+  ['b', 'a'].forEach(function (v) {
+    document.getElementById('view-' + v).addEventListener('click', function () { state.view = v; apply(v); save(); });
+  });
+  if (typeof state.scroll === 'number') { window.addEventListener('load', function () { window.scrollTo(0, state.scroll); }); }
+  var t;
+  window.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { state.scroll = Math.round(window.scrollY); save(); }, 150);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

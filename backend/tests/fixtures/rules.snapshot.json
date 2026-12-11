@@ -1,0 +1,391 @@
+{
+  "approved": true,
+  "deadlines": {
+    "goals_due": null,
+    "results_due_days": null
+  },
+  "draft": false,
+  "format": "goalz-snapshot",
+  "generated": {
+    "at": "2026-12-09T10:00:00",
+    "by": "goalz-workbook export.py"
+  },
+  "items": [
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "no",
+      "item_id": "G01",
+      "kind": "objective",
+      "methodology": null,
+      "name": "Grow",
+      "parent_id": null,
+      "periods": {
+        "FY": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.2000",
+          "fact": null,
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": "80"
+        },
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.2000",
+          "fact": null,
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": "80"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": null
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": "higher_better",
+      "in_semaforo": "yes",
+      "item_id": "G01.KR1",
+      "kind": "kr",
+      "methodology": null,
+      "name": "Titles online",
+      "parent_id": "G01",
+      "periods": {
+        "FY": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.2000",
+          "fact": "120",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "140",
+          "min_coef": "0.75",
+          "min_value": "75",
+          "target": "100",
+          "target_coef": "1",
+          "target_text": "100",
+          "weight": "50"
+        },
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.4000",
+          "fact": "160",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "140",
+          "min_coef": "0.75",
+          "min_value": "75",
+          "target": "100",
+          "target_coef": "1",
+          "target_text": "100",
+          "weight": "50"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "шт."
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": "higher_better",
+      "in_semaforo": "yes",
+      "item_id": "G01.KR2",
+      "kind": "kr",
+      "methodology": null,
+      "name": "Paying users",
+      "parent_id": "G01",
+      "periods": {
+        "FY": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.3000",
+          "fact": "65",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "70",
+          "min_coef": "0.75",
+          "min_value": "40",
+          "target": "50",
+          "target_coef": "1",
+          "target_text": "50",
+          "weight": "30"
+        },
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "0.8750",
+          "fact": "45",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "70",
+          "min_coef": "0.75",
+          "min_value": "40",
+          "target": "50",
+          "target_coef": "1",
+          "target_text": "50",
+          "weight": "30"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "тыс."
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": "higher_better",
+      "in_semaforo": "yes",
+      "item_id": "K01",
+      "kind": "kpi",
+      "methodology": null,
+      "name": "Uptime",
+      "parent_id": null,
+      "periods": {
+        "FY": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.2000",
+          "fact": "99.5",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "100",
+          "min_coef": "0.75",
+          "min_value": "95",
+          "target": "99",
+          "target_coef": "1",
+          "target_text": "99",
+          "weight": "20"
+        },
+        "Q1": {
+          "agreed_attainment": "100",
+          "agreed_reason": "committee decision 4",
+          "attainment": "1.0000",
+          "fact": "98",
+          "fact_text": null,
+          "max_coef": "1.4",
+          "max_value": "100",
+          "min_coef": "0.75",
+          "min_value": "95",
+          "target": "99",
+          "target_coef": "1",
+          "target_text": "99",
+          "weight": "20"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "%"
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": "higher_better",
+      "in_semaforo": "no",
+      "item_id": "M01",
+      "kind": "monitoring",
+      "methodology": null,
+      "name": "NPS watch",
+      "parent_id": null,
+      "periods": {
+        "FY": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": null,
+          "fact": "38",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "40",
+          "target_coef": null,
+          "target_text": "40",
+          "weight": null
+        },
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": null,
+          "fact": "38",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "40",
+          "target_coef": null,
+          "target_text": "40",
+          "weight": null
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "п.п."
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "no",
+      "item_id": "C01",
+      "kind": "correction",
+      "methodology": null,
+      "name": "Correction",
+      "parent_id": null,
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": null,
+          "fact": "0.9",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": null
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": null
+    }
+  ],
+  "owner": "A. Example",
+  "periods": {
+    "FY": {
+      "draft": false,
+      "fact_iteration": "F1",
+      "fy_plan": "P1",
+      "plan": "P1",
+      "quarter_plan": null,
+      "results_confirmed": true,
+      "signed": true,
+      "signed_date": "2026-02-14",
+      "stage": null,
+      "stage_date": null
+    },
+    "Q1": {
+      "draft": false,
+      "fact_iteration": "F1",
+      "fy_plan": "P1",
+      "plan": "P1",
+      "quarter_plan": null,
+      "results_confirmed": true,
+      "signed": true,
+      "signed_date": "2026-02-14",
+      "stage": null,
+      "stage_date": null
+    },
+    "Q2": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    },
+    "Q3": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    },
+    "Q4": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    }
+  },
+  "plan": {
+    "draft": false,
+    "iteration_id": "P1",
+    "signed": true,
+    "signed_date": "2026-02-14"
+  },
+  "product": "Rules",
+  "rules": {
+    "cap": "140",
+    "correction_applies": "yes",
+    "formula": "scale_points",
+    "objective_cap": "120"
+  },
+  "scores": {
+    "FY": {
+      "correction": null,
+      "grade": null,
+      "sema_kr": "1.2300",
+      "sema_kr_color": "green",
+      "sema_obj": "1.2300",
+      "sema_obj_color": "green",
+      "weighted": "1.2000",
+      "weighted_uncorrected": "1.2000"
+    },
+    "Q1": {
+      "correction": "0.9",
+      "grade": null,
+      "sema_kr": "1.1625",
+      "sema_kr_color": "orange",
+      "sema_obj": "1.1625",
+      "sema_obj_color": "green",
+      "weighted": "1.0440",
+      "weighted_uncorrected": "1.1600"
+    },
+    "Q2": null,
+    "Q3": null,
+    "Q4": null
+  },
+  "version": 1,
+  "year": 2026
+}

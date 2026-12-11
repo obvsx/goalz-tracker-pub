@@ -1,0 +1,66 @@
+/* Goal workbook views: compare (track changes) and facts, on top of the Goalz-tracker styles.
+   Rules (DESIGN.md): no text under 11px; status colours never carry meaning alone and are not
+   used as small text colour; no inner scroll areas; no thick side stripes. */
+.wb-page .controls { display: flex; align-items: baseline; gap: 16px; }
+.wb-product { font-size: 22px; font-weight: 600; }
+.wb-sub { margin-top: 6px; color: var(--ink-muted); font-size: 12px; }
+.wb-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.wb-bar #quarters button { margin-right: 4px; }
+#quarters button { font-family: var(--font-mono); background: none; border: 1px solid var(--line-hair);
+  color: var(--ink-muted); padding: 2px 8px; border-radius: 3px; cursor: pointer; }
+#quarters button.active { border-color: var(--accent); color: var(--accent); }
+.wb-counts { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+.wb-ctl { font-size: 12px; color: var(--ink-muted); display: inline-flex; gap: 4px; align-items: center; }
+.wb-synth { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 3px; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink);
+  background: color-mix(in oklch, var(--sema-orange) 22%, transparent); }
+.wb-id { color: var(--ink-muted); font-size: 11px; margin-right: 2px; }
+.wb-foot { margin-top: 28px; font-size: 11px; color: var(--ink-muted); }
+
+/* checks strip + rules (the list grows with the page; no scroll box) */
+.wb-checks { margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
+.wb-checks summary { cursor: pointer; color: var(--ink); }
+.wb-checks-ok { color: var(--ink-muted); }
+.wb-checks ul { margin: 6px 0 0; padding-left: 18px; }
+.wb-rule { font-family: var(--font-mono); color: var(--ink); margin-right: 4px; }
+.wb-rules { margin-top: 10px; font-size: 13px; }
+
+/* track changes, row kinds and badges: views/changes.css */
+.wb-compare td { vertical-align: top; padding-top: 5px; padding-bottom: 5px; }
+.wb-q { display: inline-block; min-width: 16px; height: 16px; line-height: 14px; text-align: center; border-radius: 8px;
+  font-size: 11px; color: var(--ink); border: 1px solid var(--line-strong); cursor: help; }
+.wb-sp { font-size: 11px; color: var(--sema-red); margin-top: 2px; }
+.wb-noname { color: var(--ink-muted); font-style: italic; }
+.wb-meth { font-size: 12px; color: var(--ink-muted); }
+.wb-agg { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--accent); margin-right: 4px; }
+.wb-issue-cell { font-size: 12px; }
+
+/* issues (cards in the row + top list): a tint and the verdict word, no side stripe */
+.wb-issues-top { margin-top: 12px; }
+.wb-issues-top summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.wb-issue-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; margin-top: 8px; }
+.wb-issue { border: 1px solid var(--line-hair); background: var(--surface); padding: 5px 8px;
+  margin: 3px 0; font-size: 12px; border-radius: 3px; text-transform: none; letter-spacing: 0;
+  font-weight: 400; color: var(--ink); }
+.wb-issue-h { display: flex; gap: 6px; align-items: baseline; }
+.wb-verdict { font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; color: var(--ink); }
+.wb-v-fixed { background: color-mix(in oklch, var(--sema-green) 9%, var(--surface)); }
+.wb-v-partly { background: color-mix(in oklch, var(--sema-orange) 12%, var(--surface)); }
+.wb-v-not_fixed, .wb-v-unchecked { background: color-mix(in oklch, var(--sema-red) 8%, var(--surface)); }
+.wb-v-obsolete { opacity: 0.75; }
+.wb-ev { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.wb-mine { font-size: 11px; color: var(--accent); }
+
+/* toggles */
+body.only-changed .wb-compare tr.row-same:not(.group-start) { display: none; }
+body.only-changed .wb-compare tr.row-same.group-start td:not(.goal-col) { visibility: hidden; }
+
+/* facts popover (anchored; grows with its content, never scrolls on its own) */
+.wb-info { position: relative; }
+.wb-pop { position: absolute; right: 0; top: 100%; z-index: 10; width: 380px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line-strong); padding: 10px 12px; font-size: 13px;
+  box-shadow: 0 2px 8px oklch(0.24 0.012 258 / 0.12); }
+.wb-pop-h { font-weight: 600; margin-bottom: 6px; }
+.wb-pop p { margin: 4px 0; line-height: 1.45; }
+tr.wb-k-monitoring td:not(.goal-col), tr.wb-k-correction td:not(.goal-col) { color: var(--ink-muted); }
+.wb-compare td.benchmark-col { font-size: 12px; color: var(--ink-muted); }

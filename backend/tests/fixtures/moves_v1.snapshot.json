@@ -1,0 +1,335 @@
+{
+  "approved": true,
+  "deadlines": {
+    "goals_due": null,
+    "results_due_days": null
+  },
+  "draft": false,
+  "format": "goalz-snapshot",
+  "generated": {
+    "at": "2026-12-09T10:00:00",
+    "by": "goalz-workbook export.py"
+  },
+  "items": [
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "no",
+      "item_id": "G01",
+      "kind": "objective",
+      "methodology": null,
+      "name": "One",
+      "parent_id": null,
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "0.8571",
+          "fact": null,
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": "40"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": null
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "yes",
+      "item_id": "G01.KR1",
+      "kind": "kr",
+      "methodology": null,
+      "name": "Sales",
+      "parent_id": "G01",
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "0.8571",
+          "fact": "12",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "14",
+          "target_coef": null,
+          "target_text": "14",
+          "weight": "40"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "шт."
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "no",
+      "item_id": "G02",
+      "kind": "objective",
+      "methodology": null,
+      "name": "Two",
+      "parent_id": null,
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.0128",
+          "fact": null,
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": "40"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": null
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "yes",
+      "item_id": "G02.KR1",
+      "kind": "kr",
+      "methodology": null,
+      "name": "Churn",
+      "parent_id": "G02",
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.0000",
+          "fact": "5",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "5",
+          "target_coef": null,
+          "target_text": "5",
+          "weight": "20"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "%"
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "yes",
+      "item_id": "G02.KR3",
+      "kind": "kr",
+      "methodology": null,
+      "name": "Retention",
+      "parent_id": "G02",
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.0256",
+          "fact": "80",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "78",
+          "target_coef": null,
+          "target_text": "78",
+          "weight": "20"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "%"
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "no",
+      "item_id": "G04",
+      "kind": "objective",
+      "methodology": null,
+      "name": "Four",
+      "parent_id": null,
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.0000",
+          "fact": null,
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": null,
+          "target_coef": null,
+          "target_text": null,
+          "weight": "20"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": null
+    },
+    {
+      "came_from": null,
+      "change_kind": null,
+      "change_note": null,
+      "direction": null,
+      "in_semaforo": "yes",
+      "item_id": "G04.KR1",
+      "kind": "kr",
+      "methodology": null,
+      "name": "MAU",
+      "parent_id": "G04",
+      "periods": {
+        "Q1": {
+          "agreed_attainment": null,
+          "agreed_reason": null,
+          "attainment": "1.0000",
+          "fact": "9",
+          "fact_text": null,
+          "max_coef": null,
+          "max_value": null,
+          "min_coef": null,
+          "min_value": null,
+          "target": "9",
+          "target_coef": null,
+          "target_text": "9",
+          "weight": "20"
+        }
+      },
+      "prev_year_item": null,
+      "threshold_max": null,
+      "threshold_min": null,
+      "unit": "млн"
+    }
+  ],
+  "owner": null,
+  "periods": {
+    "FY": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    },
+    "Q1": {
+      "draft": false,
+      "fact_iteration": "F1",
+      "fy_plan": "P1",
+      "plan": "P1",
+      "quarter_plan": null,
+      "results_confirmed": true,
+      "signed": true,
+      "signed_date": "2026-02-14",
+      "stage": null,
+      "stage_date": null
+    },
+    "Q2": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    },
+    "Q3": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    },
+    "Q4": {
+      "draft": false,
+      "fact_iteration": null,
+      "fy_plan": "P1",
+      "plan": null,
+      "quarter_plan": null,
+      "results_confirmed": null,
+      "signed": false,
+      "signed_date": null,
+      "stage": null,
+      "stage_date": null
+    }
+  },
+  "plan": {
+    "draft": false,
+    "iteration_id": "P1",
+    "signed": true,
+    "signed_date": "2026-02-14"
+  },
+  "product": "Moves",
+  "rules": {},
+  "scores": {
+    "FY": null,
+    "Q1": {
+      "correction": null,
+      "grade": null,
+      "sema_kr": "0.9480",
+      "sema_kr_color": "orange",
+      "sema_obj": "0.9480",
+      "sema_obj_color": "orange",
+      "weighted": "0.9480",
+      "weighted_uncorrected": "0.9480"
+    },
+    "Q2": null,
+    "Q3": null,
+    "Q4": null
+  },
+  "version": 1,
+  "year": 2026
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Product</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <!-- The one sticky bar (shell.js adds the Data menu): Portfolio › product · year › period. -->
+  <header id="app-bar" class="app-bar" data-page="product">
+    <nav class="bar-crumbs" aria-label="Breadcrumb">
+      <a href="/">Portfolio</a><span class="sep" aria-hidden="true">›</span>
+      <select id="product" class="num" aria-label="Product"></select>
+      <button id="product-rename" class="icon-btn" title="Rename this product" aria-label="Rename this product">✎</button>
+      <span id="product-name-edit" class="editable-name" hidden></span>
+      <span class="year-ctl">
+        <button id="year-dec" class="num" aria-label="Previous year">&lt;</button>
+        <span id="year" class="num"></span>
+        <button id="year-inc" class="num" aria-label="Next year">&gt;</button>
+      </span>
+      <span class="sep" aria-hidden="true">›</span>
+      <span id="quarters" role="group" aria-label="Period"></span>
+    </nav>
+    <div id="tabs" class="bar-tabs" role="tablist" aria-label="Product views">
+      <button type="button" role="tab" data-tab="results" aria-selected="true">Results</button>
+      <button type="button" role="tab" data-tab="goals" aria-selected="false">Goals</button>
+    </div>
+  </header>
+  <div class="wrap wrap-dash">
+    <section id="results-tab" data-tab-panel="results">
+    <div class="scores-header">
+      <div class="controls">
+        <span id="cpo" class="score-label editable-name" title="Click to set the CPO"></span>
+      </div>
+      <hr class="masthead-rule" />
+      <div class="scores">
+        <div>
+          <div class="score-label">Weighted</div>
+          <div id="weighted" class="score-value" aria-live="polite">—</div>
+        </div>
+        <!-- Two readings of the same key results. The figures are equal by
+             construction and are a transitional debugging aid; the marks are the
+             real output. Mark and figure are separate elements so the figures
+             can be deleted later without unpicking anything. -->
+        <div>
+          <div class="score-label">Semáforo-O</div>
+          <div class="score-value" aria-live="polite">
+            <span id="semaforo-obj-mark" class="sema-mark"></span><span
+                  id="semaforo-obj" class="sema-figure">—</span>
+          </div>
+        </div>
+        <div>
+          <div class="score-label">Semáforo-KR</div>
+          <div class="score-value" aria-live="polite">
+            <span id="semaforo-kr-mark" class="sema-mark"></span><span
+                  id="semaforo-kr" class="sema-figure">—</span>
+          </div>
+        </div>
+        <div id="validator" class="validator" aria-live="polite"></div>
+        <div id="unscored" class="validator" aria-live="polite" hidden></div>
+        <div id="partial" class="validator" aria-live="polite" hidden></div>
+        <div id="sema-rule" class="score-label edit-hint" hidden></div>
+        <!-- Goal workbook (kit) products only: the approved version for this
+             period and the product's scoring rules in words. -->
+        <div id="approval" class="validator" aria-live="polite" hidden></div>
+        <div id="rules-note" class="validator" hidden></div>
+      </div>
+      <hr class="masthead-rule" />
+    </div>
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th class="left goal-col">Goal</th><th class="trend-col">Trend</th>
+          <th class="weight-col">Weight</th><th class="left">Metric</th><th>Target</th><th>Result</th>
+          <th class="attain-col">Attain</th><th class="year-col">Year</th><th class="benchmark-col">Benchmark</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <!-- FY only: every metric quarter by quarter (the former timeline page). -->
+    <section id="fy-timeline" class="setup-section" hidden>
+      <h2 class="section-title">Quarter by quarter</h2>
+      <p class="score-label edit-hint">Fact where known; ~plan until then.</p>
+      <table class="metrics grid-table timeline-table">
+        <thead>
+          <tr>
+            <th class="left">Metric</th>
+            <th class="gnum" data-period="0">Q1</th>
+            <th class="gnum" data-period="1">Q2</th>
+            <th class="gnum" data-period="2">Q3</th>
+            <th class="gnum" data-period="3">Q4</th>
+            <th class="gnum grp-end" data-period="year">Year</th>
+            <th class="gnum">Benchmark</th>
+          </tr>
+        </thead>
+        <tbody id="tl-rows"></tbody>
+      </table>
+    </section>
+    </section>
+    <section id="goals-tab" data-tab-panel="goals" hidden></section>
+    <p class="sema-legend score-label">Legend: ★ ● ◆ ■ semáforo bands (≥115 · 98–115 · 85–98 · ≤85 %) · ✓ signed · DRAFT not signed</p>
+  </div>
+  <script src="/static/format.js?v=63"></script>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/sparkline.js?v=63"></script>
+  <script src="/static/attainment.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script src="/static/dashboard.js?v=63"></script>
+</body>
+</html>

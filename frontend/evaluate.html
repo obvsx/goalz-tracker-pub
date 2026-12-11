@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Evaluate</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <header id="app-bar" class="app-bar" data-page="evaluate" data-title="Evaluate a file"></header>
+  <div class="wrap">
+    <div class="controls">
+      <select id="product" class="num" aria-label="Product"></select>
+      <span id="cpo" class="score-label"></span>
+      <span class="controls-right">
+        <label class="score-label" for="year">Year</label>
+        <input id="year" class="num result-input" value="2026" style="width:70px" />
+        <label class="score-label" for="period">Period</label>
+        <select id="period" class="num" aria-label="Period">
+          <option value="1">Q1</option>
+          <option value="2">Q2</option>
+          <option value="3">Q3</option>
+          <option value="4">Q4</option>
+          <option value="0">FY</option>
+        </select>
+      </span>
+    </div>
+    <hr class="masthead-rule" />
+    <div class="scores">
+      <div>
+        <div class="score-label">Weighted</div>
+        <div id="weighted" class="score-value" aria-live="polite">—</div>
+      </div>
+      <!-- Two readings of the same key results; mark and figure kept separate so
+           the transitional figures can be removed without unpicking anything. -->
+      <div>
+        <div class="score-label">Semáforo-O</div>
+        <div class="score-value" aria-live="polite">
+          <span id="semaforo-obj-mark" class="sema-mark"></span><span
+                id="semaforo-obj" class="sema-figure">—</span>
+        </div>
+      </div>
+      <div>
+        <div class="score-label">Semáforo-KR</div>
+        <div class="score-value" aria-live="polite">
+          <span id="semaforo-kr-mark" class="sema-mark"></span><span
+                id="semaforo-kr" class="sema-figure">—</span>
+        </div>
+      </div>
+      <div id="excluded-note" class="validator" aria-live="polite"></div>
+    </div>
+    <hr class="masthead-rule" />
+
+    <section class="setup-section">
+      <div id="drop" class="dropzone" tabindex="0" role="button"
+           aria-label="Upload an Excel file">
+        <div class="dz-title">Drop an <b>.xlsx</b> here</div>
+        <div class="dz-sub score-label">or click to browse</div>
+      </div>
+      <div id="file-chip" class="file-chip" hidden>
+        <span class="fc-name"></span>
+        <span class="fc-size score-label"></span>
+        <button class="fc-clear" type="button" title="Remove file">✕</button>
+      </div>
+      <input id="file" type="file" accept=".xlsx" hidden />
+      <p id="dz-error" class="score-label save-error" hidden></p>
+      <div class="recalc-bar">
+        <button id="recalc" class="num" disabled>Recalculated</button>
+        <span class="score-label edit-hint">Toggle key results, then recalculate</span>
+      </div>
+    </section>
+
+    <section class="setup-section">
+      <table class="metrics eval-table">
+        <thead>
+          <tr>
+            <th class="left goal-col">Objective</th>
+            <th class="left">Key result</th>
+            <th>Target</th>
+            <th>Result</th>
+            <th>Weight</th>
+            <th title="The export's own Прогресс КР column">Attain</th>
+            <th class="sem-col" title="Include in the objective's attainment">In</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="score-label edit-hint">Upload a file and pick a period to evaluate.</p>
+    </section>
+  </div>
+  <script src="/static/format.js?v=63"></script>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script src="/static/attainment.js?v=63"></script>
+  <script src="/static/evaluate.js?v=63"></script>
+</body>
+</html>

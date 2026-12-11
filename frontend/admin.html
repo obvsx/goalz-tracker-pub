@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Setup</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <header id="app-bar" class="app-bar" data-page="setup" data-title="Setup"></header>
+  <div class="wrap">
+    <div class="controls">
+      <select id="product" aria-label="Product"></select>
+      <span class="controls-right">
+        <label class="score-label" for="year">Year</label>
+        <input id="year" class="num result-input" value="2026" style="width:70px" />
+      </span>
+    </div>
+    <hr class="masthead-rule" />
+    <div class="scores">
+      <span class="score-label edit-hint">Setup · structure &amp; composition</span>
+    </div>
+    <hr class="masthead-rule" />
+
+    <section class="setup-section">
+      <h2 class="score-label">Arch-goals</h2>
+      <div id="goals" class="goal-list"></div>
+      <button id="add-goal" class="tool-btn tool-btn-sm">+ arch-goal</button>
+    </section>
+
+    <section class="setup-section">
+      <h2 class="score-label">Metrics · all periods</h2>
+      <p class="score-label edit-hint">Weight and target for every period. Weights should
+        sum to 100&nbsp;% within each period (row below).</p>
+      <div class="grid-scroll">
+      <table class="metrics setup-table grid-table">
+        <colgroup>
+          <col class="c-goal" /><col class="c-metric" />
+          <col class="c-w" /><col class="c-w" /><col class="c-w" /><col class="c-w" /><col class="c-w" />
+          <col class="c-t" /><col class="c-t" /><col class="c-t" /><col class="c-t" /><col class="c-t" />
+          <col class="c-t" />
+          <col class="c-act" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="left goal-col" rowspan="2">Goal</th>
+            <th class="left" rowspan="2">Metric</th>
+            <th class="gnum grp-w" colspan="5">Weight&nbsp;%</th>
+            <th class="gnum grp-t" colspan="5">Target</th>
+            <th class="gnum grp-t grp-end" rowspan="2" title="One benchmark per metric, shared across all periods">Benchmark</th>
+            <th rowspan="2"></th>
+          </tr>
+          <tr>
+            <th class="gnum">Q1</th><th class="gnum">Q2</th><th class="gnum">Q3</th>
+            <th class="gnum">Q4</th><th class="gnum grp-end">Year</th>
+            <th class="gnum tcell">Q1</th><th class="gnum tcell">Q2</th><th class="gnum tcell">Q3</th>
+            <th class="gnum tcell">Q4</th><th class="gnum tcell">Year</th>
+          </tr>
+        </thead>
+        <tbody id="metrics"></tbody>
+        <tfoot>
+          <tr class="sum-row">
+            <td class="left" colspan="2">Σ weight by period</td>
+            <td class="gnum sum-cell" data-sum="0"></td>
+            <td class="gnum sum-cell" data-sum="1"></td>
+            <td class="gnum sum-cell" data-sum="2"></td>
+            <td class="gnum sum-cell" data-sum="3"></td>
+            <td class="gnum sum-cell grp-end" data-sum="year"></td>
+            <td colspan="7"></td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+    </section>
+  </div>
+  <script src="/static/format.js?v=63"></script>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script src="/static/admin.js?v=63"></script>
+</body>
+</html>

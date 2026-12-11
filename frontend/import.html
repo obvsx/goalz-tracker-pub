@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goalz-tracker · Import</title>
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <header id="app-bar" class="app-bar" data-page="import" data-title="Import"></header>
+  <div class="wrap">
+    <div class="controls">
+      <span class="score-label">Import an exported goal/KR file</span>
+      <span class="controls-right">
+        <span id="step-hint" class="score-label"></span>
+      </span>
+    </div>
+    <hr class="masthead-rule" />
+
+    <!-- Step 1: the file, then one row per book found in it -->
+    <section class="setup-section">
+      <div id="drop" class="dropzone" tabindex="0" role="button"
+           aria-label="Upload an export file, a goal workbook or its snapshot">
+        <div class="dz-title">Drop a <b>.csv</b> or <b>.xlsx</b> export, a goal workbook <b>&lt;Product&gt;_&lt;Year&gt;.xlsx</b> or its <b>.snapshot.json</b> here</div>
+        <div class="dz-sub score-label">or click to browse · a goal workbook is read by the kit (as <code>goalz.py export --draft</code>); unsigned goals still need the draft tick</div>
+      </div>
+      <div id="file-chip" class="file-chip" hidden>
+        <span class="fc-name"></span>
+        <span class="fc-size score-label"></span>
+        <button class="fc-clear" type="button" title="Remove file">✕</button>
+      </div>
+      <input id="file" type="file" accept=".csv,.xlsx,.json" hidden />
+      <p id="dz-error" class="score-label save-error" hidden></p>
+    </section>
+
+    <section id="books-section" class="setup-section" hidden>
+      <h2 class="section-title">1 · Groups found</h2>
+      <p class="score-label edit-hint">
+        Each group is one product (or, without a product name, one person). Choose where it
+        goes; the Why column says what the suggestion is based on. Nothing is written yet.
+      </p>
+      <div class="bulk-bar">
+        <button id="bulk-map" class="tool-btn" type="button">Map all suggested</button>
+        <button id="bulk-skip" class="tool-btn" type="button">Skip all</button>
+      </div>
+      <table class="metrics import-table">
+        <thead>
+          <tr>
+            <th class="left">Group in the file</th>
+            <th class="left">Owner</th>
+            <th>Year</th>
+            <th class="left">Periods &amp; Σ weight</th>
+            <th>Goals</th>
+            <th>KRs</th>
+            <th class="left">Goes to</th>
+            <th class="left">Why</th>
+          </tr>
+        </thead>
+        <tbody id="books"></tbody>
+      </table>
+      <div class="recalc-bar">
+        <button id="to-review" class="tool-btn tool-btn-primary" type="button">Review changes →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: what applying would change -->
+    <section id="review-section" class="setup-section" hidden>
+      <h2 class="section-title">2 · Review</h2>
+      <p class="score-label edit-hint">
+        Still nothing written. Metrics the file omits are listed as
+        <i>orphaned</i>: they are never deleted, but they keep their weight.
+      </p>
+      <div id="review"></div>
+      <div class="recalc-bar">
+        <button id="apply" class="tool-btn tool-btn-primary" type="button">Apply to Goalz-tracker</button>
+        <button id="back-to-books" class="tool-btn" type="button">← Back</button>
+      </div>
+    </section>
+
+    <!-- Step 3: what was written -->
+    <section id="result-section" class="setup-section" hidden>
+      <h2 class="section-title">3 · Applied</h2>
+      <div id="result"></div>
+    </section>
+  </div>
+  <script src="/static/format.js?v=63"></script>
+  <script src="/static/api.js?v=63"></script>
+  <script src="/static/shell.js?v=63"></script>
+  <script src="/static/import.js?v=63"></script>
+</body>
+</html>

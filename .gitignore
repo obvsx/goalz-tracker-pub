@@ -1,0 +1,27 @@
+# Playwright MCP verification artifacts (screenshots, snapshots, console logs)
+.playwright-mcp/
+
+# Ad-hoc UI verification screenshots dropped in the repo root
+/*.png
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# landing page build (the root one only: tools/site/ holds its template)
+/site/
+/build/
+
+# the owner's own (sanitized) goal files: never published
+
+# executor scratch (plans' ledgers)
+.superpowers/
+
+# local database backups
+/backend/backups/
+
+# private PostgreSQL made by ./goalz serve
+/backend/.pgdata/
+/backend/.pgdata.password
