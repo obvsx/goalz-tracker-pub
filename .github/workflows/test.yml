@@ -12,15 +12,18 @@ jobs:
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
+      # uv, not setup-python: current runners no longer carry Python 3.9 builds.
+      - uses: astral-sh/setup-uv@v6
+      - name: python ${{ matrix.python }}
+        run: |
+          uv python install ${{ matrix.python }}
+          echo "PY=$(uv python find ${{ matrix.python }})" >> "$GITHUB_ENV"
       - name: unit tests (standard library only)
         working-directory: goalz-workbook
-        run: python -m unittest discover -s tests
+        run: $PY -m unittest discover -s tests
       - name: selftest
         working-directory: goalz-workbook
-        run: python selftest.py
+        run: $PY selftest.py
 
   app:
     runs-on: ubuntu-latest
